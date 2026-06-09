@@ -256,6 +256,11 @@ class RandomTargets(Toggle):
     """Should random Targets be assigned to each Level. For each level, a random number of targets between min_number_of_targets and max_number_of_targets is chosen. If off, the vanilla targets will be chosen (Note: Carpathian Mountains will always remain vanilla.)"""
     display_name = "Random Targets"
 
+class AllTargets(Toggle):
+    """Activates every valid target simultaneously, if random targets are active. Ignores target range if enabled. 
+    (WARNING: This mode will create hundreds of targets on certain maps. Generation may break if Target Checks are enabled.)"""
+    display_name = "All Targets"
+
 class MaxRandomTargets(Range):
     """The maximum number of Targets to be assigned to a Level if Random Targets is active""" 
     display_name = "Max Number of Random Targets"
@@ -480,6 +485,7 @@ class HitmanOptions(PerGameCommonOptions):
     levels_with_check_for_sna: CheckForSnA
 
     random_targets: RandomTargets
+    all_targets: AllTargets
     min_number_of_targets: MinRandomTargets
     max_number_of_targets: MaxRandomTargets
 
@@ -513,6 +519,7 @@ option_groups = [
             GameVersion,
             GameDifficulty,
             RandomTargets,
+            AllTargets,
             MinRandomTargets,
             MaxRandomTargets,
             RandomComplications,

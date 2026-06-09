@@ -364,8 +364,11 @@ class HitmanWorld(World):
             already_used_targets = []
             for level in valid_targets_table:
                 if level in self.enabled_entitlements[self.player]:
-                    num_of_targets = self.random.randint(self.options.min_number_of_targets.value,self.options.max_number_of_targets.value)
                     valid_targets = valid_targets_table[level].copy()
+                    if self.options.all_targets.value:
+                        num_of_targets = len(valid_targets)
+                    else:
+                        num_of_targets = self.random.randint(self.options.min_number_of_targets.value,self.options.max_number_of_targets.value)
                     if self.options.game_difficulty.value != self.options.game_difficulty.option_master:
                         valid_targets += valid_targets_table_non_master[level]
                     if len(valid_targets) == 0 and self.options.enable_target_checks.value:
